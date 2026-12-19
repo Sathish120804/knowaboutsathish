@@ -33,7 +33,7 @@ export const ResumeSection = () => {
             </a>
             <a
               href={personalInfo.resumePath}
-              download="Sathish_A_Resume.pdf"
+              download="Sathish_A_CV.pdf"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-sm"
             >
               <Download className="w-4 h-4" />
