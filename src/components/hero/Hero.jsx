@@ -89,7 +89,7 @@ export const Hero = () => {
 
               <a
                 href={personalInfo.resumePath}
-                download="Sathish_A_Resume.pdf"
+                download="Sathish_A_CV.pdf"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-textMain-light dark:text-textMain-dark hover:border-textMain-light dark:hover:border-textMain-dark transition-all duration-200"
               >
                 <Download className="w-4 h-4 text-accent-light dark:text-accent-dark" />
