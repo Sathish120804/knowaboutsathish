@@ -110,7 +110,7 @@ export const Navbar = () => {
 
           <a
             href={personalInfo.resumePath}
-            download="Sathish_A_Resume.pdf"
+            download="Sathish_A_CV.pdf"
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-sm"
           >
             <Download className="w-3.5 h-3.5" />
@@ -155,7 +155,7 @@ export const Navbar = () => {
           <div className="pt-3 border-t border-borderTheme-light dark:border-borderTheme-dark">
             <a
               href={personalInfo.resumePath}
-              download="Sathish_A_Resume.pdf"
+              download="Sathish_A_CV.pdf"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-light dark:text-accent-dark"
             >
               <Download className="w-3.5 h-3.5" />
