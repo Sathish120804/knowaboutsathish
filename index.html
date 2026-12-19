@@ -1,23 +1,54 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sathish A — Software Developer & Freelance Builder</title>
-    <meta name="description" content="Portfolio of Sathish A, a software developer building business websites, full-stack applications, AI/ML prototypes, and automation projects." />
-    <meta name="author" content="Sathish A" />
-    
-    <!-- Prevent theme flash script -->
+    <title>Sathish A. | Software Developer & AI Enthusiast</title>
+    <meta name="description" content="Explore Sathish A.'s portfolio featuring full-stack applications, AI-powered projects, SaaS products, machine learning solutions, and software development work." />
+    <meta name="author" content="Sathish A." />
+    <meta name="keywords" content="Sathish A, Software Developer, AI Enthusiast, Full Stack Developer, ASP.NET Core, React, Generative AI, Product We Use Daily, VakilFlow AI, Manage Your Gym" />
+    <link rel="canonical" href="https://knowaboutsathish.vercel.app/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://knowaboutsathish.vercel.app/" />
+    <meta property="og:title" content="Sathish A. | Software Developer & AI Enthusiast" />
+    <meta property="og:description" content="Explore Sathish A.'s portfolio featuring full-stack applications, AI-powered projects, SaaS products, machine learning solutions, and software development work." />
+    <meta property="og:site_name" content="Sathish A. Portfolio" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Sathish06189501" />
+    <meta name="twitter:title" content="Sathish A. | Software Developer & AI Enthusiast" />
+    <meta name="twitter:description" content="Explore Sathish A.'s portfolio featuring full-stack applications, AI-powered projects, SaaS products, machine learning solutions, and software development work." />
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sathish A.",
+        "url": "https://knowaboutsathish.vercel.app/",
+        "jobTitle": "Software Developer",
+        "sameAs": [
+          "https://github.com/Sathish120804",
+          "https://www.linkedin.com/in/sathish-a-3204aa27b/",
+          "https://x.com/Sathish06189501",
+          "https://www.instagram.com/dhoni__sathish___/"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash script (defaults to dark theme) -->
     <script>
       (function() {
         try {
           var saved = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
+          if (saved === 'light') {
             document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
           }
         } catch (e) {}
       })();
@@ -26,7 +57,7 @@
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body class="bg-bg-light dark:bg-bg-dark text-textMain-light dark:text-textMain-dark antialiased transition-colors duration-200">
     <div id="root"></div>

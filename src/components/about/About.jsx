@@ -1,60 +1,50 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Download, Award, GraduationCap } from 'lucide-react';
-import { aboutContent, personalInfo } from '../../data/portfolioData';
+import { User, CheckCircle2 } from 'lucide-react';
+import { aboutContent } from '../../data/portfolioData';
 
 export const About = () => {
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-borderTheme-light dark:border-borderTheme-dark">
+    <section id="about" className="py-18 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="max-w-3xl space-y-8">
-          {/* Section Header */}
-          <div className="space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-textMain-light dark:text-textMain-dark">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          {/* Left: Heading & Personal Statement */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold tracking-wider uppercase bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light dark:border-borderTheme-dark text-textSecondary-light dark:text-textSecondary-dark">
+              <User className="w-3 h-3 text-accent-light dark:text-accent-dark" />
+              <span>Introduction</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-textMain-light dark:text-textMain-dark">
               {aboutContent.heading}
             </h2>
+            <blockquote className="p-4 rounded-xl border-l-2 border-accent-light dark:border-accent-dark bg-surfaceSubtle-light/60 dark:bg-surfaceSubtle-dark/60 text-sm font-medium text-textMain-light dark:text-textMain-dark leading-relaxed">
+              "{aboutContent.statement}"
+            </blockquote>
           </div>
 
-          {/* Core Bio */}
-          <p className="text-base sm:text-lg text-textSecondary-light dark:text-textSecondary-dark leading-relaxed">
-            {aboutContent.bio}
-          </p>
+          {/* Right: Background & Focus Areas */}
+          <div className="lg:col-span-7 space-y-4">
+            {aboutContent.paragraphs.map((para, idx) => (
+              <p
+                key={idx}
+                className="text-sm sm:text-base text-textSecondary-light dark:text-textSecondary-dark leading-relaxed"
+              >
+                {para}
+              </p>
+            ))}
 
-          {/* Compact Education Line */}
-          <div className="p-4 rounded-xl border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-            <div className="flex items-center gap-2.5 text-textMain-light dark:text-textMain-dark font-medium">
-              <GraduationCap className="w-4 h-4 text-textSecondary-light dark:text-textSecondary-dark shrink-0" />
-              <span>{aboutContent.education}</span>
-            </div>
-            <span className="font-mono text-xs text-textSecondary-light dark:text-textSecondary-dark">
-              Batch 2022–2026
-            </span>
-          </div>
-
-          {/* Best Outgoing Student Highlight */}
-          <div className="p-4 rounded-xl border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark flex items-start gap-3">
-            <Award className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm">
-              <span className="font-semibold text-textMain-light dark:text-textMain-dark block">
-                {aboutContent.achievement}
-              </span>
-              <span className="text-textSecondary-light dark:text-textSecondary-dark text-xs">
-                Recognized for academic consistency, research contributions, and overall leadership across the 4-year degree.
-              </span>
-            </div>
-          </div>
-
-          {/* Download Resume Action */}
-          <div className="pt-2">
-            <a
-              href={personalInfo.resumePath}
-              download="Sathish_A_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-surface-light dark:bg-surface-dark border border-borderTheme-light dark:border-borderTheme-dark text-textMain-light dark:text-textMain-dark hover:border-textSecondary-light dark:hover:border-textSecondary-dark transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download Resume (PDF)</span>
-            </a>
+            <ul className="space-y-2.5 pt-2">
+              {aboutContent.highlights.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-textMain-light dark:text-textMain-dark"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-accent-light dark:text-accent-dark shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>

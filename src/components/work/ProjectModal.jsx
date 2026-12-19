@@ -1,20 +1,9 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  X, 
-  ExternalLink, 
-  Github, 
-  CheckCircle2, 
-  Layers, 
-  Tag, 
-  AlertCircle,
-  Clock,
-  Sparkles,
-  Server
-} from 'lucide-react';
+import { X, ExternalLink, Github, CheckCircle2 } from 'lucide-react';
+import { AgensiModelsStrip } from './SelectedWork';
 
 export const ProjectModal = ({ project, onClose }) => {
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -25,154 +14,134 @@ export const ProjectModal = ({ project, onClose }) => {
 
   if (!project) return null;
 
-  const { caseStudy } = project;
-
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${project.title} details`}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/65 backdrop-blur-sm"
+      >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="relative w-full max-w-3xl rounded-3xl bg-surface-light dark:bg-surface-cardDark border border-surface-cardBorderLight dark:border-surface-cardBorderDark shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col"
+          exit={{ opacity: 0, scale: 0.96, y: 16 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="relative w-full max-w-2xl rounded-2xl bg-surface-light dark:bg-surface-dark border border-borderTheme-light dark:border-borderTheme-dark shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col"
         >
-          {/* Modal Header Bar */}
-          <div className="px-6 py-4 border-b border-surface-cardBorderLight dark:border-surface-cardBorderDark flex items-center justify-between bg-slate-50/50 dark:bg-surface-dark/50">
+          {/* Header */}
+          <div className="px-6 py-4 border-b border-borderTheme-light dark:border-borderTheme-dark flex items-center justify-between bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-ink/5 dark:bg-white/10 text-ink dark:text-ink-dark">
-                Project {project.projectNumber}
+              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-surface-light dark:bg-surface-dark border border-borderTheme-light dark:border-borderTheme-dark text-textMain-light dark:text-textMain-dark">
+                Project {project.number}
               </span>
-              <span className="text-xs font-mono text-ink-muted dark:text-ink-darkMuted uppercase tracking-wider">
+              <span className="text-xs font-mono text-textSecondary-light dark:text-textSecondary-dark uppercase tracking-wider">
                 {project.category}
               </span>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-ink-muted dark:text-ink-darkMuted hover:text-ink dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors"
+              className="p-1.5 rounded-lg text-textSecondary-light dark:text-textSecondary-dark hover:text-textMain-light dark:hover:text-textMain-dark transition-colors"
               aria-label="Close project modal"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Modal Scrollable Body */}
-          <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
-            
-            {/* Title & Status */}
+          {/* Body */}
+          <div className="p-6 sm:p-7 overflow-y-auto space-y-5">
             <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-semibold ${
-                  project.isLive
-                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                    : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                }`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${project.isLive ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
-                  {project.status}
-                </span>
-
-                {project.deploymentPlatform && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-surface-dark text-ink-muted dark:text-ink-darkMuted border border-slate-200 dark:border-slate-800">
-                    <Server className="w-3 h-3 text-primary" />
-                    <span>Host: {project.deploymentPlatform}</span>
-                  </span>
-                )}
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink dark:text-ink-dark">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-accentSubtle-light dark:bg-accentSubtle-dark text-accent-light dark:text-accent-dark mb-2">
+                {project.status}
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-textMain-light dark:text-textMain-dark">
                 {project.title}
               </h2>
-              <p className="text-sm text-ink-muted dark:text-ink-darkMuted mt-1">
-                {project.summary}
+              <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark mt-2 leading-relaxed">
+                {project.description}
               </p>
             </div>
 
-            {/* Case Study Grid: Overview & Problem */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-surface-dark border border-slate-100 dark:border-slate-800/80 space-y-1.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-primary font-bold block">
-                  Project Overview
-                </span>
-                <p className="text-xs sm:text-sm text-ink dark:text-slate-300 leading-relaxed">
-                  {caseStudy?.overview || project.summary}
-                </p>
+            {project.image && (
+              <div className="rounded-xl border border-borderTheme-light dark:border-borderTheme-dark overflow-hidden bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark">
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  className="w-full h-auto max-h-72 object-cover object-top"
+                />
               </div>
+            )}
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-surface-dark border border-slate-100 dark:border-slate-800/80 space-y-1.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-accent font-bold block">
-                  Problem Being Addressed
+            {project.supportedModelsCount && (
+              <div className="space-y-2">
+                <span className="text-xs font-mono uppercase tracking-wider font-bold text-textMain-light dark:text-textMain-dark block">
+                  Agensi AI — Supported Models ({project.supportedModelsCount} Models)
                 </span>
-                <p className="text-xs sm:text-sm text-ink dark:text-slate-300 leading-relaxed">
-                  {caseStudy?.problem || "Delivering functional digital accessibility tailored to client requirements."}
-                </p>
+                <AgensiModelsStrip count={project.supportedModelsCount} />
               </div>
+            )}
+
+            {project.workflowSteps && (
+              <div className="space-y-2">
+                <span className="text-xs font-mono uppercase tracking-wider font-bold text-textMain-light dark:text-textMain-dark block">
+                  System Pipeline
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {project.workflowSteps.map((step, i) => (
+                    <div
+                      key={step}
+                      className="p-2.5 rounded-lg border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-[11px] font-mono text-textMain-light dark:text-textMain-dark"
+                    >
+                      <span className="text-accent-light dark:text-accent-dark font-bold block mb-0.5">
+                        0{i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-mono uppercase tracking-wider font-bold text-textMain-light dark:text-textMain-dark">
+                Technical Highlights
+              </h4>
+              <ul className="space-y-2">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-textSecondary-light dark:text-textSecondary-dark"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* My Role */}
-            {caseStudy?.role && (
-              <div className="p-4 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/15">
-                <span className="text-xs font-mono uppercase tracking-wider text-primary font-bold block mb-1">
-                  My Role & Contributions
-                </span>
-                <p className="text-xs sm:text-sm text-ink dark:text-slate-200 font-medium">
-                  {caseStudy.role}
-                </p>
-              </div>
-            )}
-
-            {/* Key Implementation Details */}
-            {caseStudy?.implementationDetails && (
-              <div className="space-y-3">
-                <h4 className="text-sm font-mono uppercase tracking-wider font-bold text-ink dark:text-ink-dark">
-                  Implementation Highlights:
-                </h4>
-                <ul className="space-y-2">
-                  {caseStudy.implementationDetails.map((detail, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-muted dark:text-ink-darkMuted">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Challenges & Solutions */}
-            {caseStudy?.challengesSolutions && (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-surface-dark border border-slate-200/60 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono uppercase tracking-wider text-ink font-bold dark:text-white block">
-                  Key Technical Consideration:
-                </span>
-                <p className="text-xs sm:text-sm text-ink-muted dark:text-ink-darkMuted leading-relaxed">
-                  {caseStudy.challengesSolutions}
-                </p>
-              </div>
-            )}
-
-            {/* Verified Technologies */}
-            <div className="pt-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-ink-muted dark:text-ink-darkMuted font-bold block mb-2.5">
-                Verified Technologies:
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-textSecondary-light dark:text-textSecondary-dark font-bold block mb-2">
+                Technologies Used
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 dark:bg-surface-dark text-ink dark:text-slate-300 border border-slate-200 dark:border-slate-800"
+                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-textMain-light dark:text-textMain-dark border border-borderTheme-light dark:border-borderTheme-dark"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
-
           </div>
 
-          {/* Modal Footer Bar with Actions */}
-          <div className="px-6 py-4 border-t border-surface-cardBorderLight dark:border-surface-cardBorderDark bg-slate-50/50 dark:bg-surface-dark/50 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-ink-muted dark:text-ink-darkMuted">
-              Status: <span className="font-semibold text-ink dark:text-white">{project.status}</span>
+          {/* Footer */}
+          <div className="px-6 py-4 border-t border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-mono text-textSecondary-light dark:text-textSecondary-dark">
+              Status: <span className="font-semibold text-textMain-light dark:text-textMain-dark">{project.status}</span>
             </span>
 
             <div className="flex items-center gap-2">
@@ -181,9 +150,9 @@ export const ProjectModal = ({ project, onClose }) => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-hover shadow-sm transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-accent-light dark:bg-accent-dark text-white dark:text-bg-dark hover:opacity-90 transition-opacity"
                 >
-                  <span>Open Live Website</span>
+                  <span>{project.agensiUrl ? 'Open on Agensi AI' : 'Live Demo'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -193,7 +162,7 @@ export const ProjectModal = ({ project, onClose }) => {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-surface-light dark:bg-surface-cardDark text-ink dark:text-white border border-surface-cardBorderLight dark:border-surface-cardBorderDark hover:border-ink/30 transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-surface-light dark:bg-surface-dark text-textMain-light dark:text-textMain-dark border border-borderTheme-light dark:border-borderTheme-dark hover:border-textMain-light dark:hover:border-textMain-dark transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>GitHub Repository</span>
@@ -201,14 +170,14 @@ export const ProjectModal = ({ project, onClose }) => {
               )}
 
               <button
+                type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-ink-muted dark:text-ink-darkMuted hover:text-ink dark:hover:text-white"
+                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-textSecondary-light dark:text-textSecondary-dark hover:text-textMain-light dark:hover:text-textMain-dark"
               >
                 Close
               </button>
             </div>
           </div>
-
         </motion.div>
       </div>
     </AnimatePresence>

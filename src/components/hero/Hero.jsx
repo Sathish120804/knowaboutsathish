@@ -1,6 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, Globe, ArrowUpRight, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Coffee,
+  Sparkles,
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Layers
+} from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 
 export const Hero = () => {
@@ -16,47 +28,39 @@ export const Hero = () => {
     }
   };
 
-  const coreStack = ['React', '.NET', 'Python', 'Tailwind CSS', 'REST APIs'];
-
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          {/* Left Column: Clear Identity & Value Proposition */}
+          {/* Left Column: Identity, Intro & Actions */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-7 space-y-5"
           >
-            {/* Identity & Eyebrow */}
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium tracking-wider uppercase bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light dark:border-borderTheme-dark text-textSecondary-light dark:text-textSecondary-dark">
-                <Sparkles className="w-3 h-3 text-accent-light dark:text-accent-dark" />
-                <span>{personalInfo.eyebrow}</span>
-              </div>
-              <div className="text-sm font-semibold text-textMain-light dark:text-textMain-dark">
-                {personalInfo.name}
-              </div>
+            {/* Role Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-wider uppercase bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light dark:border-borderTheme-dark text-textSecondary-light dark:text-textSecondary-dark">
+              <Sparkles className="w-3 h-3 text-accent-light dark:text-accent-dark" />
+              <span>{personalInfo.title}</span>
             </div>
 
-            {/* Main Headline with Restrained Accent Treatment */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-textMain-light dark:text-textMain-dark leading-[1.16]">
-              Building{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-light via-indigo-600 to-violet-600 dark:from-accent-dark dark:via-purple-300 dark:to-indigo-300">
-                digital solutions
-              </span>{' '}
-              that make ideas work.
+            {/* Main H1 */}
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-textMain-light dark:text-textMain-dark leading-[1.15]">
+              {personalInfo.name}{' '}
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-light via-indigo-500 to-violet-600 dark:from-accent-dark dark:via-purple-300 dark:to-indigo-300 mt-1">
+                {personalInfo.headline}
+              </span>
             </h1>
 
-            {/* Supporting Description */}
-            <p className="text-base sm:text-lg text-textSecondary-light dark:text-textSecondary-dark leading-relaxed max-w-xl font-normal">
-              {personalInfo.description}
+            {/* Introduction */}
+            <p className="text-sm sm:text-base text-textSecondary-light dark:text-textSecondary-dark leading-relaxed max-w-xl">
+              {personalInfo.intro}
             </p>
 
-            {/* Availability Indicator (Subtle, Clean Green Indicator) */}
-            <div className="flex items-center gap-2 text-xs text-textSecondary-light dark:text-textSecondary-dark font-medium pt-0.5">
+            {/* Availability Indicator */}
+            <div className="flex items-center gap-2 text-xs text-textSecondary-light dark:text-textSecondary-dark font-medium">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -64,27 +68,12 @@ export const Hero = () => {
               <span>{personalInfo.availability}</span>
             </div>
 
-            {/* Compact Tech Stack Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-mono text-textSecondary-light dark:text-textSecondary-dark mr-1">
-                Core Stack:
-              </span>
-              {coreStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs font-mono px-2.5 py-0.5 rounded-md border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark text-textSecondary-light dark:text-textSecondary-dark"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Two Clear Primary Action Buttons Only */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Primary & Secondary CTAs + Resume */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#work"
                 onClick={(e) => handleScroll(e, '#work')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-all duration-200 shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-all duration-200 shadow-sm"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4" />
@@ -93,67 +82,144 @@ export const Hero = () => {
               <a
                 href="#contact"
                 onClick={(e) => handleScroll(e, '#contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark text-textMain-light dark:text-textMain-dark hover:border-textMain-light dark:hover:border-textMain-dark transition-all duration-200 shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark text-textMain-light dark:text-textMain-dark hover:border-accent-light dark:hover:border-accent-dark transition-all duration-200 shadow-sm"
               >
-                <Mail className="w-4 h-4 text-accent-light dark:text-accent-dark" />
-                <span>Contact Me</span>
+                <span>Let's Collaborate</span>
+              </a>
+
+              <a
+                href={personalInfo.resumePath}
+                download="Sathish_A_Resume.pdf"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-textMain-light dark:text-textMain-dark hover:border-textMain-light dark:hover:border-textMain-dark transition-all duration-200"
+              >
+                <Download className="w-4 h-4 text-accent-light dark:text-accent-dark" />
+                <span>Resume</span>
+              </a>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-textSecondary-light dark:text-textSecondary-dark">
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-textMain-light dark:hover:text-textMain-dark transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-textMain-light dark:hover:text-textMain-dark transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={personalInfo.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-textMain-light dark:hover:text-textMain-dark transition-colors"
+              >
+                <span>X / Twitter</span>
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-textMain-light dark:hover:text-textMain-dark transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email</span>
+              </a>
+              <a
+                href={personalInfo.buyMeACoffee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-amber-500 transition-colors"
+              >
+                <Coffee className="w-3.5 h-3.5" />
+                <span>Buy Me a Coffee</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Genuine Meenakshi Traders Browser Visual */}
+          {/* Right Column: Clean Developer Snapshot Card */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.1, ease: 'easeOut' }}
             className="lg:col-span-5"
           >
-            <div className="rounded-2xl border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-lg shadow-black/5 dark:shadow-black/20 hover:border-accent-light/60 dark:hover:border-accent-dark/60 transition-all duration-200">
+            <div className="rounded-2xl border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark p-6 space-y-5 shadow-lg shadow-black/5 dark:shadow-black/25">
               
-              {/* Minimal Browser Top Bar */}
-              <div className="px-4 py-2.5 border-b border-borderTheme-light dark:border-borderTheme-dark flex items-center justify-between bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark">
-                <div className="flex items-center space-x-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-borderTheme-light dark:border-borderTheme-dark inline-block" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-borderTheme-light dark:border-borderTheme-dark inline-block" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-borderTheme-light dark:border-borderTheme-dark inline-block" />
+              {/* Top Focus Areas */}
+              <div className="flex items-center justify-between border-b border-borderTheme-light dark:border-borderTheme-dark pb-4">
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-textSecondary-light dark:text-textSecondary-dark block">
+                    Engineering Focus
+                  </span>
+                  <span className="text-sm font-bold text-textMain-light dark:text-textMain-dark">
+                    Full-Stack, SaaS & AI Systems
+                  </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-textSecondary-light dark:text-textSecondary-dark">
-                  <Globe className="w-3 h-3 text-emerald-500" />
-                  <span>meenakshi-traders.vercel.app</span>
-                </div>
-                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                  Live
+                <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  8 Featured Builds
                 </span>
               </div>
 
-              {/* Genuine Screenshot Preview */}
-              <div className="relative aspect-[16/10] bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark overflow-hidden group">
-                <img
-                  src="/images/meenakshi-traders-preview.png"
-                  alt="Meenakshi Traders live website preview"
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
-                  loading="eager"
-                />
+              {/* 3 Compact Pillars */}
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light/60 dark:border-borderTheme-dark/60">
+                  <Code2 className="w-4 h-4 text-accent-light dark:text-accent-dark shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-textMain-light dark:text-textMain-dark">
+                      Full-Stack Web & SaaS
+                    </div>
+                    <div className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
+                      React.js, ASP.NET Core, Node.js, SQL Server & MongoDB
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light/60 dark:border-borderTheme-dark/60">
+                  <Cpu className="w-4 h-4 text-accent-light dark:text-accent-dark shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-textMain-light dark:text-textMain-dark">
+                      AI, Machine Learning & Agents
+                    </div>
+                    <div className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
+                      Generative AI, RAG, OpenEnv Triage, Isolation Forest & IoT ML
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light/60 dark:border-borderTheme-dark/60">
+                  <Layers className="w-4 h-4 text-accent-light dark:text-accent-dark shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-textMain-light dark:text-textMain-dark">
+                      Live Web Products
+                    </div>
+                    <div className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
+                      Meenakshi Traders & Product We Use Daily on Vercel
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* Minimal caption */}
-              <div className="px-4 py-3 border-t border-borderTheme-light dark:border-borderTheme-dark flex items-center justify-between text-xs text-textSecondary-light dark:text-textSecondary-dark bg-surface-light/60 dark:bg-surface-dark/60">
-                <div>
-                  <span className="font-semibold text-textMain-light dark:text-textMain-dark block">
-                    Meenakshi Traders
-                  </span>
-                  <span className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
-                    Production business website
-                  </span>
-                </div>
+              {/* Quick Live Link */}
+              <div className="pt-2 border-t border-borderTheme-light dark:border-borderTheme-dark flex items-center justify-between text-xs">
+                <span className="font-mono text-textSecondary-light dark:text-textSecondary-dark">
+                  product-we-use-daily.vercel.app
+                </span>
                 <a
-                  href="https://meenakshi-traders.vercel.app/"
+                  href="https://product-we-use-daily.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-accent-light dark:text-accent-dark font-medium hover:underline px-2.5 py-1 rounded bg-accentSubtle-light dark:bg-accentSubtle-dark"
+                  className="inline-flex items-center gap-1 font-semibold text-accent-light dark:text-accent-dark hover:underline"
                 >
-                  <span>Visit website</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <span>Visit Live</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
 
