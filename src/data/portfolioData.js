@@ -13,7 +13,7 @@ export const personalInfo = {
   phoneFormatted: "+91 99408 16288",
   whatsappUrl:
     "https://wa.me/919940816288?text=Hi%20Sathish%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
-  resumePath: "/Sathish_A_Resume.pdf",
+  resumePath: "/sathisharunachalam1208@gmail.com_CV.pdf",
   portfolioUrl: "https://knowaboutsathish.vercel.app/",
   github: "https://github.com/Sathish120804",
   githubUsername: "Sathish120804",
