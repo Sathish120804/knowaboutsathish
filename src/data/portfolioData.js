@@ -51,7 +51,7 @@ export const portfolioProjects = [
     status: "Live",
     isLive: true,
     featured: true,
-    image: "/images/meenakshi-traders-preview.png",
+    image: "/images/meenakshi-traders-preview.jpg",
     liveUrl: "https://meenakshi-traders.vercel.app/",
     repoUrl: "https://github.com/Sathish120804/meenakshi-traders",
     description:

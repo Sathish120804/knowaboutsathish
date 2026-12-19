@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, FolderGit2, Eye } from 'lucide-react';
 import { portfolioProjects } from '../../data/portfolioData';
-import { ProjectModal } from './ProjectModal';
+
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 // Compact inline model badges (Claude, GPT, Gemini, Llama + 18 more on Agensi AI)
 export const AgensiModelsStrip = ({ count = 22 }) => (
@@ -120,7 +123,10 @@ export const SelectedWork = () => {
                   <img
                     src={project.image}
                     alt={`${project.title} preview`}
+                    width="800"
+                    height="450"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </button>
@@ -202,10 +208,12 @@ export const SelectedWork = () => {
 
       {/* Expandable Project Details Modal */}
       {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
       )}
     </section>
   );
