@@ -5,8 +5,8 @@ import { experienceData } from '../../data/portfolioData';
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-18 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="experience" className="py-16 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
         <div className="max-w-2xl space-y-2">

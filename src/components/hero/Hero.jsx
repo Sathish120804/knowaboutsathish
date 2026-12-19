@@ -29,8 +29,8 @@ export const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="hero" className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Identity, Intro & Actions */}
@@ -41,15 +41,15 @@ export const Hero = () => {
             className="lg:col-span-7 space-y-5"
           >
             {/* Role Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-wider uppercase bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light dark:border-borderTheme-dark text-textSecondary-light dark:text-textSecondary-dark">
-              <Sparkles className="w-3 h-3 text-accent-light dark:text-accent-dark" />
-              <span>{personalInfo.title}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono font-medium tracking-wide uppercase bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark border border-borderTheme-light dark:border-borderTheme-dark text-textSecondary-light dark:text-textSecondary-dark max-w-full">
+              <Sparkles className="w-3 h-3 text-accent-light dark:text-accent-dark shrink-0" />
+              <span className="leading-tight">{personalInfo.title}</span>
             </div>
 
             {/* Main H1 */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-textMain-light dark:text-textMain-dark leading-[1.15]">
+            <h1 className="text-[28px] sm:text-4xl lg:text-[42px] font-bold tracking-tight text-textMain-light dark:text-textMain-dark leading-[1.2]">
               {personalInfo.name}{' '}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-light via-indigo-500 to-violet-600 dark:from-accent-dark dark:via-purple-300 dark:to-indigo-300 mt-1">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-light via-indigo-500 to-violet-600 dark:from-accent-dark dark:via-purple-300 dark:to-indigo-300 mt-1.5">
                 {personalInfo.headline}
               </span>
             </h1>

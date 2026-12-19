@@ -56,9 +56,9 @@ export const SelectedWork = () => {
   return (
     <section
       id="work"
-      className="py-16 md:py-20 border-t border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light/30 dark:bg-surfaceSubtle-dark/30"
+      className="py-16 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light/30 dark:bg-surfaceSubtle-dark/30"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

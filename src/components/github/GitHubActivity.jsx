@@ -4,8 +4,8 @@ import { personalInfo } from '../../data/portfolioData';
 
 export const GitHubActivity = () => {
   return (
-    <section id="github" className="py-10 md:py-12 border-t border-borderTheme-light dark:border-borderTheme-dark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="github" className="py-12 md:py-16 border-t border-borderTheme-light dark:border-borderTheme-dark">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="p-6 sm:p-8 rounded-2xl border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
           <div className="space-y-1.5 max-w-xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">

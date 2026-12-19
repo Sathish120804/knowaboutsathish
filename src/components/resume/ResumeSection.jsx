@@ -5,7 +5,7 @@ import { personalInfo, resumeSummary } from '../../data/portfolioData';
 export const ResumeSection = () => {
   return (
     <section id="resume" className="py-16 md:py-20 border-t border-borderTheme-light dark:border-borderTheme-dark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
         <div className="p-6 sm:p-8 rounded-2xl border border-borderTheme-light dark:border-borderTheme-dark bg-surface-light dark:bg-surface-dark flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
           <div className="max-w-2xl space-y-2.5">
@@ -26,7 +26,7 @@ export const ResumeSection = () => {
               href={personalInfo.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-textMain-light dark:text-textMain-dark hover:border-accent-light dark:hover:border-accent-dark transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-borderTheme-light dark:border-borderTheme-dark bg-surfaceSubtle-light dark:bg-surfaceSubtle-dark text-textMain-light dark:text-textMain-dark hover:border-accent-light dark:hover:border-accent-dark transition-colors"
             >
               <ExternalLink className="w-4 h-4 text-accent-light dark:text-accent-dark" />
               <span>View Resume</span>
@@ -34,7 +34,7 @@ export const ResumeSection = () => {
             <a
               href={personalInfo.resumePath}
               download="Sathish_A_Resume.pdf"
-              className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-sm"
             >
               <Download className="w-4 h-4" />
               <span>Download Resume</span>

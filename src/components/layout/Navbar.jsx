@@ -55,11 +55,11 @@ export const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-bg-light/95 dark:bg-bg-dark/95 backdrop-blur-md border-b border-borderTheme-light dark:border-borderTheme-dark shadow-xs'
+          ? 'bg-bg-light/95 dark:bg-bg-dark/95 backdrop-blur-md border-b border-borderTheme-light dark:border-borderTheme-dark shadow-sm'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
         {/* Left: Personal Name */}
         <a
@@ -111,7 +111,7 @@ export const Navbar = () => {
           <a
             href={personalInfo.resumePath}
             download="Sathish_A_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-2xs"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-textMain-light dark:bg-textMain-dark text-bg-light dark:text-bg-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-white dark:hover:text-bg-dark transition-colors shadow-sm"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>

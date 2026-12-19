@@ -44,7 +44,7 @@ export const Footer = () => {
 
   return (
     <footer className="border-t border-borderTheme-light dark:border-borderTheme-dark bg-surface-light/40 dark:bg-surface-dark/40 py-12 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           

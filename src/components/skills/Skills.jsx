@@ -26,8 +26,8 @@ const iconMap = {
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-18 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="skills" className="py-16 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
         <div className="max-w-2xl space-y-2">

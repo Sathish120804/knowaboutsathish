@@ -4,10 +4,10 @@ import { aboutContent } from '../../data/portfolioData';
 
 export const About = () => {
   return (
-    <section id="about" className="py-18 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-16 md:py-24 border-t border-borderTheme-light dark:border-borderTheme-dark">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* Left: Heading & Personal Statement */}
           <div className="lg:col-span-5 space-y-4">
